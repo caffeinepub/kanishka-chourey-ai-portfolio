@@ -1,0 +1,275 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark glassmorphism palette */
+    --background: 0.12 0.018 248;
+    --foreground: 0.96 0.008 240;
+    --card: 0.22 0.022 245;
+    --card-foreground: 0.96 0.008 240;
+    --popover: 0.2 0.022 245;
+    --popover-foreground: 0.96 0.008 240;
+    --primary: 0.78 0.14 210;
+    --primary-foreground: 0.1 0.015 248;
+    --secondary: 0.62 0.17 240;
+    --secondary-foreground: 0.96 0.008 240;
+    --muted: 0.28 0.022 245;
+    --muted-foreground: 0.64 0.015 245;
+    --accent: 0.78 0.14 210;
+    --accent-foreground: 0.1 0.015 248;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.32 0.025 245 / 50%;
+    --input: 0.22 0.022 245;
+    --ring: 0.78 0.14 210;
+    --chart-1: 0.78 0.14 210;
+    --chart-2: 0.62 0.17 240;
+    --chart-3: 0.7 0.12 195;
+    --chart-4: 0.65 0.16 250;
+    --chart-5: 0.6 0.18 220;
+    --sidebar: 0.15 0.018 248;
+    --sidebar-foreground: 0.96 0.008 240;
+    --sidebar-primary: 0.78 0.14 210;
+    --sidebar-primary-foreground: 0.1 0.015 248;
+    --sidebar-accent: 0.22 0.022 245;
+    --sidebar-accent-foreground: 0.96 0.008 240;
+    --sidebar-border: 0.32 0.025 245;
+    --sidebar-ring: 0.78 0.14 210;
+
+    /* Custom portfolio tokens */
+    --cyan: 0.78 0.14 210;
+    --blue: 0.62 0.17 240;
+    --surface: 0.2 0.022 245;
+    --surface-bright: 0.26 0.025 245;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: linear-gradient(
+      135deg,
+      oklch(0.11 0.018 248) 0%,
+      oklch(0.13 0.02 252) 100%
+    );
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(28, 38, 52, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(58, 71, 86, 0.45);
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(43, 54, 67, 0.65) 0%,
+      rgba(30, 39, 49, 0.75) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(76, 195, 255, 0.12);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(76, 195, 255, 0.3), 0 0 40px
+      rgba(76, 195, 255, 0.15);
+  }
+
+  .glow-cyan-sm {
+    box-shadow: 0 0 10px rgba(76, 195, 255, 0.25), 0 0 20px
+      rgba(76, 195, 255, 0.1);
+  }
+
+  .text-cyan-glow {
+    color: #4cc3ff;
+    text-shadow: 0 0 20px rgba(76, 195, 255, 0.5);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #4cc3ff 0%, #2f8dff 100%);
+    color: #0b0f14;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(76, 195, 255, 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 30px rgba(76, 195, 255, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #b7c0cb;
+    border: 1px solid rgba(58, 71, 86, 0.7);
+    border-radius: 9999px;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(76, 195, 255, 0.4);
+    color: #4cc3ff;
+    box-shadow: 0 0 15px rgba(76, 195, 255, 0.15);
+  }
+
+  .hex-pattern {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(58, 71, 86, 0.15) 1px,
+      transparent 0
+    );
+    background-size: 40px 40px;
+  }
+
+  .progress-bar-fill {
+    background: linear-gradient(90deg, #4cc3ff, #2f8dff);
+    border-radius: 9999px;
+    height: 100%;
+    transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 0 8px rgba(76, 195, 255, 0.5);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgba(76, 195, 255, 0.4), 0 0 20px
+        rgba(76, 195, 255, 0.3);
+    }
+    70% {
+      box-shadow: 0 0 0 15px rgba(76, 195, 255, 0), 0 0 30px
+        rgba(76, 195, 255, 0.15);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(76, 195, 255, 0), 0 0 20px
+        rgba(76, 195, 255, 0.3);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+  .animate-fadeInLeft {
+    animation: fadeInLeft 0.8s ease forwards;
+  }
+  .animate-fadeInRight {
+    animation: fadeInRight 0.8s ease forwards;
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.5s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  .animate-slideIn {
+    animation: slideIn 0.3s ease forwards;
+  }
+
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+  .delay-400 {
+    animation-delay: 0.4s;
+  }
+  .delay-500 {
+    animation-delay: 0.5s;
+  }
+  .delay-600 {
+    animation-delay: 0.6s;
+  }
+
+  .section-heading {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: #f2f5f8;
+    letter-spacing: -0.01em;
+  }
+
+  .section-subheading {
+    color: #8e98a6;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+}
